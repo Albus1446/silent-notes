@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
-  "name": "Claude Code for Zotero",
-  "version": "0.5.0",
-  "description": "Quietly send annotations, highlights and notes to Claude Code; answers come back as child notes.",
+  "name": "Silent Notes for Zotero",
+  "version": "0.7.0",
+  "description": "Ask Claude Code or GPT about annotations, highlights and notes. Save answers as Zotero notes.",
   "author": "Albus1446",
   "applications": {
     "zotero": {

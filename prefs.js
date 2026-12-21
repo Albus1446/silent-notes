@@ -1,3 +1,6 @@
+pref("extensions.claude-code.defaultProvider", "gpt");
+pref("extensions.claude-code.codexBinary", "");
+pref("extensions.claude-code.gptModel", "gpt-6.3-astra");
 pref("extensions.claude-code.binary", "");
 pref("extensions.claude-code.model", "claude-sonnet-5-5");
 pref("extensions.claude-code.allowedTools", "Read,Grep,Glob");
