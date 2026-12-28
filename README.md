@@ -5,11 +5,11 @@ Ask **GPT** (default) or **Claude Code** about a highlight, figure, text selecti
 ## Set up GPT with Codex CLI
 
 1. Install the [Codex CLI](https://developers.openai.com/codex/cli/). In a terminal run `codex login status`. If needed, run `codex login` and choose ChatGPT.
-2. Install Silent Notes 0.7.0 in Zotero. Choose **Tools → Silent Notes – Codex login status…** (工具 → Silent Notes – Codex 登录状态…) to check the CLI login without sending a prompt.
+2. Install [Silent Notes 0.7.2](https://github.com/Albus1446/silent-notes/releases/latest/download/claude-code-zotero.xpi) in Zotero 7 through 11.0.x. Choose **Tools → Silent Notes – Codex login status…** (工具 → Silent Notes – Codex 登录状态…) to check the CLI login without sending a prompt.
 3. Optionally choose **Tools → Silent Notes – Test GPT connection…** (工具 → Silent Notes – 测试 GPT 连接…). Confirm to send a fixed request for OK. This uses your Codex allowance and never includes Zotero content or creates a note.
 4. Type `@gpt 用中文解释这段话` in an annotation comment, or select text and choose **Ask GPT**.
 
-The plugin checks for a [ChatGPT login](https://learn.chatgpt.com/docs/auth) before every GPT request. If the CLI reports another login mode or no login, it stops before sending your question. Version 0.7.0 has no API key settings and leaves any key saved by older versions untouched. It never reads that key or changes your Codex login.
+The plugin checks for a [ChatGPT login](https://learn.chatgpt.com/docs/auth) before every GPT request. If the CLI reports another login mode or no login, it stops before sending your question. The plugin has no API key settings and leaves any key saved by older versions untouched. It never reads that key or changes your Codex login.
 
 Silent Notes uses [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) with the standard `~/.codex` home for login, an empty temporary working directory, temporary SQLite and log directories, and a read-only sandbox. It skips the user config and disables shell execution, hooks, plugins, apps, web search and WebSocket transport. The CLI receives the prompt on standard input. Only the final answer goes into the note.
 
@@ -31,6 +31,7 @@ In Zotero’s Config Editor, search for `extensions.claude-code.`. All names bel
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `defaultProvider` | `gpt` | Set to `claude` to switch the shortcut and unmarked requests. |
+| `gptFastMode` | `false` | Request priority service for supported Codex models. Enabling this may increase usage. |
 | `gptModel` | `gpt-6.3-astra` | GPT model available to your Codex account. |
 | `codexBinary` | Auto-detect | Absolute path to the trusted Codex executable. |
 | `binary`, `model`, `allowedTools` | Existing Claude settings | Apply to Claude only. |

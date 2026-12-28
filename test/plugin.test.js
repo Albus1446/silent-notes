@@ -488,3 +488,16 @@ test("real Codex CLI with a mock login sends a synthetic image to loopback witho
   assert.equal(requests.length, 3, "one request per action, no retries");
   assert.equal(notes.length, 1);
 });
+
+test("GPT only requests priority service when fast mode is enabled", async () => {
+  const { plugin, calls, prefs } = await load();
+  await plugin.runGPT("test", [], "demo");
+  assert.ok(!calls[0].arguments.includes("fast_mode"));
+  assert.ok(!calls[0].arguments.some(arg => arg.startsWith("service_tier=")));
+  prefs[plugin.PREF + "gptFastMode"] = true;
+  await plugin.runGPT("test", [], "demo");
+  const args = [...calls[1].arguments];
+  const start = args.indexOf("fast_mode") - 1;
+  assert.deepEqual(args.slice(start, start + 4),
+    ["--enable", "fast_mode", "-c", 'service_tier="priority"']);
+});

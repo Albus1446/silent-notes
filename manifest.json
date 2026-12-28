@@ -1,14 +1,14 @@
 {
   "manifest_version": 2,
   "name": "Silent Notes for Zotero",
-  "version": "0.7.0",
+  "version": "0.7.2",
   "description": "Ask Claude Code or GPT about annotations, highlights and notes. Save answers as Zotero notes.",
   "author": "Albus1446",
   "applications": {
     "zotero": {
       "id": "claude-code@zotero.local",
       "strict_min_version": "7.0.0",
-      "strict_max_version": "10.*",
+      "strict_max_version": "11.0.*",
       "update_url": "https://github.com/Albus1446/silent-notes/releases/latest/download/updates.json"
     }
   },

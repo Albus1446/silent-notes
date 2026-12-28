@@ -25,7 +25,7 @@ cat > build/updates.json <<JSON
         "version": "$V",
         "update_link": "https://github.com/$REPO/releases/download/v$V/claude-code-zotero.xpi",
         "update_hash": "$HASH",
-        "applications": { "zotero": { "strict_min_version": "7.0.0" } }
+        "applications": { "zotero": { "strict_min_version": "7.0.0", "strict_max_version": "11.0.*" } }
       }]
     }
   }

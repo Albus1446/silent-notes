@@ -229,6 +229,9 @@ async function startup({ id, version, rootURI }) {
         "-c", "project_doc_max_bytes=0", "-c", 'model_provider="silent_notes"',
         "-c", 'model_providers.silent_notes={name="OpenAI",requires_openai_auth=true,supports_websockets=false,request_max_retries=0,stream_max_retries=0}',
       ];
+      if (this.pref("gptFastMode")) {
+        args.push("--enable", "fast_mode", "-c", 'service_tier="priority"');
+      }
       for (let image of images) args.push("--image", image);
       return this.runCodex(args, prompt, timeout);
     },
